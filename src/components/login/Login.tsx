@@ -1,0 +1,51 @@
+import { useState } from "react";
+import { loginUser } from "../../services/auth.service";
+
+const Login = () => {
+  const [form, setForm] = useState({
+    email: "",
+    password: "",
+  });
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    try {
+      const res = await loginUser(form);
+      console.log("Login Success:", res);
+
+      localStorage.setItem("token", res.token);
+      alert("Login successful!");
+    } catch (err: any) {
+      alert(err?.response?.data?.message || "Login failed");
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <h3>Login</h3>
+
+      <input
+        type="email"
+        name="email"
+        placeholder="Email"
+        onChange={handleChange}
+      />
+
+      <input
+        type="password"
+        name="password"
+        placeholder="Password"
+        onChange={handleChange}
+      />
+
+      <button type="submit">Login</button>
+    </form>
+  );
+};
+
+export default Login;
